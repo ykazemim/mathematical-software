@@ -1,0 +1,9 @@
+\hspace *{.5cm}شکل\hfill صفحه \par 
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {1-1}{\ignorespaces نقشه‌ی ساختار گزارش.}}{3}{figure.caption.3}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2-1}{\ignorespaces تفسیر هندسی روش نیوتن-رافسون برای $f(x) = x^2 - 2$. خط قرمز مماس بر منحنی است. نقطه‌ی قرمز تقریب جدید و نقطه‌ی سبز ریشه‌ی دقیق $x^* = \sqrt {2}$ است.}}{9}{figure.caption.5}%
+\contentsline {figure}{\numberline {2-2}{\ignorespaces فلوچارت روش نیوتن-رافسون. مسیر اصلی از بالا به پایین است. حلقه‌ی تکرار از پایین به گره‌ی بررسی مشتق بازمی‌گردد.}}{10}{figure.caption.6}%
+\addvspace {10\p@ }
+\contentsfinish 
+\contentsfinish 

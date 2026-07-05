@@ -1,0 +1,91 @@
+\chapter{مقدمه}\label{chap:intro}
+
+بسیاری از مسائل در علوم و مهندسی به حل معادلاتی نیاز دارند که ریشه‌ی صریح ندارند.
+یافتن مقدار $x^*$ چنان‌که $f(x^*) = 0$، یکی از بنیادی‌ترین مسائل ریاضیات عددی\LTRfootnote{Numerical Mathematics} است.
+روش نیوتن-رافسون\LTRfootnote{Newton-Raphson Method} با بهره‌گیری از اطلاعات مشتق تابع، در هر گام تقریب بهتری از ریشه فراهم می‌کند و به دلیل همگرایی مربعی\LTRfootnote{Quadratic Convergence} خود، در کاربردهای عملی بسیار محبوب است.
+
+%------------------------------------------------------------------
+\section{تاریخچه}\label{sec:history}
+
+ریشه‌های روش نیوتن-رافسون به کارهای آیزاک نیوتن\LTRfootnote{Isaac Newton} در دهه‌ی ۱۶۶۰ میلادی بازمی‌گردد.
+نیوتن در دوران قرنطینه‌ی طاعون، روشی تکراری برای یافتن ریشه‌ی چندجمله‌ای‌ها ابداع کرد که بعدها در کتاب «روش فلاکس‌ها»\LTRfootnote{\textit{Method of Fluxions}} در سال ۱۷۳۶ منتشر شد.
+جوزف رافسون\LTRfootnote{Joseph Raphson} در سال ۱۶۹۰، در رساله‌ی «تحلیل معادلات کلی»\LTRfootnote{\textit{Analysis Aequationum Universalis}}، فرم‌بندی مستقیم‌تر و عمومی‌تری از این روش را ارائه داد که در آن تقریب جدید به‌صورت صریح از تقریب قبلی محاسبه می‌شود \cite{burden2010}.
+امروزه این روش به نام هر دوی آن‌ها خوانده می‌شود و همچنان از پرکاربردترین الگوریتم‌های ریاضیات عددی به شمار می‌رود.
+
+%------------------------------------------------------------------
+\section{بیان مسئله}\label{sec:problem}
+
+فرض کنید $f : [a, b] \to \mathbb{R}$ یک تابع مشتق‌پذیر باشد.
+هدف، یافتن مقداری مانند $x^*$ در بازه‌ی $[a, b]$ است که:
+\begin{equation}\label{eq:root}
+    f(x^*) = 0.
+\end{equation}
+به چنین مقداری «ریشه»\LTRfootnote{Root} یا «صفر»\LTRfootnote{Zero} تابع $f$ می‌گویند.
+برای توابعی مانند $f(x) = x^2 - 2$ یا $f(x) = e^x - x - 2$، یافتن ریشه‌ی صریح امکان‌پذیر نیست یا بسیار دشوار است؛ از این رو از روش‌های عددی تکراری استفاده می‌شود \cite{atkinson1989}.
+
+%------------------------------------------------------------------
+\section{نقشه‌ی گزارش}\label{sec:map}
+
+نمودار \ref{fig:map} ساختار کلی این گزارش را نشان می‌دهد.
+
+\begin{figure}[H]
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    every node/.style={font=\small},
+    root/.style={rectangle, rounded corners=6pt, draw=black!70, fill=blue!20,
+                 text centered, minimum height=1cm, minimum width=4.5cm, line width=1pt},
+    chap/.style={rectangle, rounded corners=4pt, draw=black!60, fill=teal!20,
+                 text centered, minimum height=0.9cm, minimum width=4cm, line width=0.8pt},
+    sec/.style={rectangle, rounded corners=3pt, draw=black!40, fill=gray!12,
+                text centered, minimum height=0.75cm, minimum width=3.5cm, line width=0.6pt},
+    edge/.style={->, >=Stealth, gray!60, line width=0.7pt},
+    node distance=0.6cm and 1.8cm
+]
+% root
+\node[root] (root) {\RL{\hyperref[chap:intro]{\textbf{روش نیوتن-رافسون}}}};
+
+% chapter nodes
+\node[chap, below left=1.2cm and 3.2cm of root]  (c1){\RL{\hyperref[chap:intro]{فصل اول: مقدمه}}};
+\node[chap, below=1.6cm of root]                  (c2){\RL{\hyperref[chap:method]{فصل دوم: روش}}};
+\node[chap, below right=1.2cm and 3.2cm of root]  (c3){\RL{\hyperref[chap:analysis]{فصل سوم: تحلیل}}};
+
+% chapter 1 sections
+\node[sec, below=0.4cm of c1]             (s11){\RL{\hyperref[sec:history]{تاریخچه}}};
+\node[sec, below=0.35cm of s11]           (s12){\RL{\hyperref[sec:problem]{بیان مسئله}}};
+\node[sec, below=0.35cm of s12]           (s13){\RL{\hyperref[sec:map]{نقشه‌ی گزارش}}};
+
+% chapter 2 sections
+\node[sec, below=0.4cm of c2]             (s21){\RL{\hyperref[sec:math]{مبانی ریاضی}}};
+\node[sec, below=0.35cm of s21]           (s22){\RL{\hyperref[sec:alg]{الگوریتم}}};
+\node[sec, below=0.35cm of s22]           (s23){\RL{\hyperref[sec:impl]{پیاده‌سازی عددی}}};
+\node[sec, below=0.35cm of s23]           (s24){\RL{\hyperref[sec:flow]{فلوچارت}}};
+
+% chapter 3 sections
+\node[sec, below=0.4cm of c3]             (s31){\RL{\hyperref[sec:conv]{تحلیل همگرایی}}};
+\node[sec, below=0.35cm of s31]           (s32){\RL{\hyperref[sec:pros]{مزایا و محدودیت‌ها}}};
+\node[sec, below=0.35cm of s32]           (s33){\RL{\hyperref[sec:conclusion]{نتیجه‌گیری}}};
+
+% edges: root to chapters
+\draw[edge] (root) -- (c1);
+\draw[edge] (root) -- (c2);
+\draw[edge] (root) -- (c3);
+% chapter 1 to its sections
+\draw[edge] (c1) -- (s11);
+\draw[edge] (s11) -- (s12);
+\draw[edge] (s12) -- (s13);
+% chapter 2 to its sections
+\draw[edge] (c2) -- (s21);
+\draw[edge] (s21) -- (s22);
+\draw[edge] (s22) -- (s23);
+\draw[edge] (s23) -- (s24);
+% chapter 3 to its sections
+\draw[edge] (c3) -- (s31);
+\draw[edge] (s31) -- (s32);
+\draw[edge] (s32) -- (s33);
+\end{tikzpicture}%
+}
+\end{center}
+\caption{نقشه‌ی ساختار گزارش.}
+\label{fig:map}
+\end{figure}

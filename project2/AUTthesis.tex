@@ -1,0 +1,25 @@
+%%% !TEX TS-program = XeLaTeX
+\documentclass[oneside,bsc,12pt]{AUTthesis}
+
+\input{commands}
+
+\begin{document}
+\baselineskip=.75cm
+\linespread{1.75}
+\input{fa_title}
+
+\pagenumbering{alph}
+\input{TOC-TOF-LOT}
+
+\pagenumbering{arabic}
+\pagestyle{style1}
+\include{chapter1}
+\include{chapter2}
+\include{chapter3}
+
+\chapterfont{\vspace*{-2em}\centering\LARGE}
+\appendix
+\bibliographystyle{unsrt-fa}
+\bibliography{references}
+
+\end{document}

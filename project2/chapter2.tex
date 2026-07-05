@@ -1,0 +1,233 @@
+\chapter{روش نیوتن-رافسون}\label{chap:method}
+
+روش نیوتن-رافسون بر پایه‌ی خطی‌سازی موضعی\LTRfootnote{Local Linearization} تابع $f$ بنا شده است.
+ایده‌ی اصلی آن است که در هر گام، تابع غیرخطی را با خط مماس\LTRfootnote{Tangent Line} در نقطه‌ی تقریب فعلی جایگزین کرده و ریشه‌ی آن خط را به‌عنوان تقریب بعدی در نظر بگیریم.
+
+%------------------------------------------------------------------
+\section{مبانی ریاضی}\label{sec:math}
+
+فرض کنید $f$ دوبار مشتق‌پذیر پیوسته باشد و $x_n$ یک تقریب از ریشه‌ی $x^*$ باشد.
+با بسط سری تیلور\LTRfootnote{Taylor Series} تابع $f$ حول $x_n$، داریم:
+
+\begin{align}
+    f(x) &= f(x_n) + f'(x_n)\,(x - x_n)
+           + \frac{f''(x_n)}{2}\,(x - x_n)^2
+           + \cdots \nonumber \\
+         &= f(x_n) + f'(x_n)\,(x - x_n)
+           + \mathcal{O}\!\left((x - x_n)^2\right).
+    \label{eq:taylor}
+\end{align}
+
+با نادیده‌گرفتن جملات مرتبه‌ی دوم و بالاتر در برابری \eqref{eq:taylor} و قرار دادن $f(x) = 0$، به دست می‌آوریم:
+\begin{align}
+    0 &\approx f(x_n) + f'(x_n)\,(x_{n+1} - x_n), \nonumber \\
+    f'(x_n)\,(x_{n+1} - x_n) &= -f(x_n), \nonumber \\
+    x_{n+1} &= x_n - \frac{f(x_n)}{f'(x_n)}.
+    \label{eq:iteration}
+\end{align}
+
+برابری \eqref{eq:iteration} فرمول اصلی روش نیوتن-رافسون است که در هر گام، تقریب $x_{n+1}$ را از $x_n$ محاسبه می‌کند، به شرطی که $f'(x_n) \neq 0$.
+
+%------------------------------------------------------------------
+\section{الگوریتم}\label{sec:alg}
+
+\subsection{شبه‌کد روش}
+
+الگوریتم \ref{alg:newton} شبه‌کد\LTRfootnote{Pseudocode} روش نیوتن-رافسون را برای یافتن ریشه‌ی تابع $f$ با دقت $\varepsilon$ و حداکثر $N_{\max}$ تکرار نشان می‌دهد.
+
+\begin{algorithm}[H]
+\caption{$\mathsf{Newton\text{-}Raphson}(f,\; f',\; x_0,\; \varepsilon,\; N_{\max})$}
+\label{alg:newton}
+\begin{latin}
+\begin{algorithmic}[1]
+    \Require function $f$, derivative $f'$, initial guess $x_0$, tolerance $\varepsilon > 0$, max iterations $N_{\max}$
+    \Ensure approximate root or failure message
+    \State $n \gets 0$
+    \While{$n < N_{\max}$}
+        \If{$f'(x_n) = 0$}
+            \State \textbf{Error:} derivative is zero; algorithm stops.
+            \State \Return \textit{fail}
+        \EndIf
+        \State $x_{n+1} \gets x_n - \dfrac{f(x_n)}{f'(x_n)}$
+        \If{$|f(x_{n+1})| < \varepsilon$}
+            \State \Return $x_{n+1}$
+        \EndIf
+        \State $n \gets n + 1$
+    \EndWhile
+    \State \textbf{Warning:} maximum iterations reached.
+    \State \Return $x_n$
+\end{algorithmic}
+\end{latin}
+\end{algorithm}
+
+در الگوریتم \ref{alg:newton}، پس از هر به‌روزرسانی، مقدار $|f(x_{n+1})|$ با آستانه‌ی $\varepsilon$ مقایسه می‌شود.
+اگر این مقدار کوچک‌تر از $\varepsilon$ باشد، $x_{n+1}$ به‌عنوان تقریب قابل‌قبولی از ریشه بازگردانده می‌شود.
+
+\subsection{شرط همگرایی}
+
+خطای گام $n$-ام را به‌صورت $e_n = x_n - x^*$ تعریف می‌کنیم.
+با توجه به قضیه‌ی کانتوروویچ\LTRfootnote{Kantorovich Theorem} \cite{kantorovich1948}، کران خطا به‌صورت زیر است:
+
+\begin{equation}\label{eq:conv-cases}
+    |e_{n+1}| \leq
+    \begin{cases}
+        C \cdot |e_n|^2 & \text{اگر}\quad f'(x^*) \neq 0, \\[4pt]
+        \lambda \cdot |e_n| & \text{اگر}\quad f'(x^*) = 0,
+    \end{cases}
+\end{equation}
+
+که در آن $C$ و $\lambda$ ثابت‌هایی وابسته به $f$ هستند.
+برابری \eqref{eq:conv-cases} نشان می‌دهد که در حالت معمول ($f'(x^*) \neq 0$)، همگرایی مربعی\LTRfootnote{Quadratic Convergence} داریم؛ یعنی با هر گام، تعداد ارقام صحیح تقریباً دو برابر می‌شود.
+
+%------------------------------------------------------------------
+\section{پیاده‌سازی عددی}\label{sec:impl}
+
+\subsection{مثال: محاسبه‌ی $\sqrt{2}$}
+
+برای نمایش عملکرد روش، تابع $f(x) = x^2 - 2$ را در نظر بگیرید که ریشه‌ی مثبت آن برابر $x^* = \sqrt{2} \approx 1.41421$ است.
+مشتق این تابع $f'(x) = 2x$ است.
+با حدس اولیه‌ی $x_0 = 1$، تکرارهای حاصل در جدول \ref{tab:iter} آمده است.
+
+\begin{table}[H]
+\centering
+\caption{تکرارهای روش نیوتن-رافسون برای $f(x) = x^2 - 2$ با $x_0 = 1$}
+\label{tab:iter}
+\setlength{\tabcolsep}{10pt}
+\renewcommand{\arraystretch}{1.5}
+\rowcolors{2}{blue!12}{white}
+\scalebox{0.95}{%
+\begin{tabular}{c !{\color{blue}\vrule width 2pt} c | c | c | c}
+\noalign{\global\setlength{\arrayrulewidth}{1.5pt}}\hline
+\noalign{\global\setlength{\arrayrulewidth}{0.4pt}}
+\rowcolor{blue!25}
+$n$ & $x_n$ & $f(x_n)$ & $f'(x_n)$ & $x_{n+1}$ \\
+\noalign{\global\setlength{\arrayrulewidth}{1.5pt}}\hline
+\noalign{\global\setlength{\arrayrulewidth}{0.4pt}}
+$0$ & $1.0000$ & $-1.0000$ & $2.0000$ & $1.5000$ \\
+$1$ & $1.5000$ & $\phantom{-}0.2500$ & $3.0000$ & $1.4167$ \\
+$2$ & $1.4167$ & $\phantom{-}0.0069$ & $2.8334$ & $1.4142$ \\
+$3$ & $1.4142$ & $\phantom{-}0.0000$ & $2.8284$ & $1.4142$ \\
+\hline
+\end{tabular}}
+\end{table}
+
+همان‌طور که جدول \ref{tab:iter} نشان می‌دهد، روش در تنها سه گام به دقت بالایی می‌رسد؛
+این نشانه‌ی همگرایی سریع مربعی است.
+
+\subsection{تفسیر هندسی}
+
+شکل‌های \ref{fig:geom-a} و \ref{fig:geom-b} تفسیر هندسی\LTRfootnote{Geometric Interpretation} روش را نشان می‌دهند.
+در شکل \ref{fig:geom} در مجموع دو گام اول مشاهده می‌شود.
+در شکل \ref{fig:geom-a}، از $x_0 = 1$ خط مماس بر منحنی رسم شده و محل تقاطع آن با محور $x$ به‌عنوان $x_1$ تعیین می‌شود.
+در شکل \ref{fig:geom-b} همین فرآیند از $x_1 = 1.5$ تکرار شده و $x_2 \approx 1.417$ به دست می‌آید.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.25]
+    \draw[->,thick] (-0.2,0) -- (2.4,0) node[right] {$x$};
+    \draw[->,thick] (0,-2.3) -- (0,2.5) node[above] {$y$};
+    \draw[blue,thick,domain=0.2:2.3,samples=80] plot (\x,{\x*\x-2});
+    \node[blue,right] at (1.9,1.9) {\scriptsize$f(x)=x^2-2$};
+    % tangent at x=1: slope=2, passes (1,-1): y=2x-3
+    \draw[red,thick,domain=0.65:1.9] plot (\x,{2*\x-3});
+    \draw[dashed,gray] (1,0) -- (1,{1*1-2});
+    \fill (1,{1*1-2}) circle (2pt);
+    \fill[red]         (1.5,0) circle (2.5pt);
+    \fill              (1,0)   circle (2pt);
+    \fill[green!60!black] ({sqrt(2)},0) circle (2pt);
+    \node[below] at (1,   0) {\small$x_0$};
+    \node[below] at (1.5, 0) {\small$x_1$};
+    \node[below] at ({sqrt(2)},0) {\small$x^*$};
+    \node[below left] at (0,0) {\small$O$};
+\end{tikzpicture}
+\caption{گام اول: از $x_0 = 1$ به $x_1 = 1.5$}
+\label{fig:geom-a}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.25]
+    \draw[->,thick] (-0.2,0) -- (2.4,0) node[right] {$x$};
+    \draw[->,thick] (0,-2.3) -- (0,2.5) node[above] {$y$};
+    \draw[blue,thick,domain=0.2:2.3,samples=80] plot (\x,{\x*\x-2});
+    \node[blue,right] at (1.9,1.9) {\scriptsize$f(x)=x^2-2$};
+    % tangent at x=1.5: slope=3, passes (1.5,0.25): y=3x-4.25
+    \draw[red,thick,domain=1.3:1.68] plot (\x,{3*\x-4.25});
+    \draw[dashed,gray] (1.5,0) -- (1.5,{1.5*1.5-2});
+    \fill (1.5,{1.5*1.5-2}) circle (2pt);
+    \fill[red]              ({4.25/3},0) circle (2.5pt);
+    \fill                   (1.5,0) circle (2pt);
+    \fill[green!60!black] ({sqrt(2)},0) circle (2pt);
+    \node[below] at (1.5,0)        {\small$x_1$};
+    \node[below] at ({4.25/3},0)   {\small$x_2$};
+    \node[below] at ({sqrt(2)},0)  {\small$x^*$};
+    \node[below left] at (0,0) {\small$O$};
+\end{tikzpicture}
+\caption{گام دوم: از $x_1 = 1.5$ به $x_2 \approx 1.417$}
+\label{fig:geom-b}
+\end{subfigure}
+\caption{تفسیر هندسی روش نیوتن-رافسون برای $f(x) = x^2 - 2$.
+خط قرمز مماس بر منحنی است.
+نقطه‌ی قرمز تقریب جدید و نقطه‌ی سبز ریشه‌ی دقیق $x^* = \sqrt{2}$ است.}
+\label{fig:geom}
+\end{figure}
+
+%------------------------------------------------------------------
+\section{فلوچارت الگوریتم}\label{sec:flow}
+
+نمودار \ref{fig:flowchart} فلوچارت\LTRfootnote{Flowchart} الگوریتم \ref{alg:newton} را نشان می‌دهد.
+این نمودار مسیر اجرا، شرط توقف، و مسیر خطا را به‌صورت بصری نمایش می‌دهد.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    startstop/.style={ellipse, draw=black!70, fill=green!15,
+                      minimum width=2.8cm, minimum height=0.85cm,
+                      text centered, line width=0.9pt},
+    process/.style={rectangle, draw=black!70, fill=blue!10,
+                    minimum width=4.5cm, minimum height=0.85cm,
+                    text centered, line width=0.9pt},
+    decision/.style={diamond, draw=black!70, fill=orange!15,
+                     minimum width=1cm, minimum height=0.6cm,
+                     text centered, aspect=2.6, line width=0.9pt},
+    iobox/.style={trapezium, trapezium left angle=70, trapezium right angle=110,
+                  draw=black!70, fill=yellow!15, minimum width=4.5cm,
+                  minimum height=0.85cm, text centered, line width=0.9pt},
+    arr/.style={->,>=Stealth,line width=0.8pt},
+    node distance=0.65cm
+]
+\node[startstop]  (start)   {شروع};
+\node[iobox,    below=of start]   (input)   {ورودی: $f,\;f',\;x_0,\;\varepsilon,\;N_{\max}$};
+\node[process,  below=of input]   (init)    {$n \gets 0$};
+\node[decision, below=of init]    (derzero) {$f'(x_n)=0$\,؟};
+\node[process,  right=1.6cm of derzero] (err1) {خطا: مشتق صفر};
+\node[process,  below=0.75cm of derzero] (update) {$x_{n+1} \gets x_n - \dfrac{f(x_n)}{f'(x_n)}$};
+\node[decision, below=0.75cm of update]  (convg)  {$|f(x_{n+1})| < \varepsilon$\,؟};
+\node[iobox,    right=1.6cm of convg]    (output) {خروجی: $x_{n+1}$};
+\node[process,  below=0.75cm of convg]   (incr)   {$n \gets n + 1$};
+\node[decision, below=0.75cm of incr]    (maxiter){$n \geq N_{\max}$\,؟};
+\node[iobox,    right=1.6cm of maxiter]  (warn)   {هشدار: سقف تکرار};
+\node[startstop,below=0.75cm of maxiter] (end)    {پایان};
+
+\draw[arr] (start)   -- (input);
+\draw[arr] (input)   -- (init);
+\draw[arr] (init)    -- (derzero);
+\draw[arr] (derzero) -- node[above]{\small بله} (err1);
+\draw[arr] (derzero) -- node[right]{\small خیر} (update);
+\draw[arr] (update)  -- (convg);
+\draw[arr] (convg)   -- node[above]{\small بله} (output);
+\draw[arr] (convg)   -- node[right]{\small خیر} (incr);
+\draw[arr] (incr)    -- (maxiter);
+\draw[arr] (maxiter) -- node[above]{\small بله} (warn);
+\draw[arr] (maxiter) -- node[right]{\small خیر} (end);
+\draw[arr] (err1.east)   -- ++(0.4,0) |- (end.east);
+\draw[arr] (output.east) -- ++(0.4,0) |- (end.east);
+\draw[arr] (warn.east)   -- ++(0.4,0) |- (end.east);
+\draw[arr] (maxiter.west) -- ++(-1.5,0) |- (derzero.west);
+\end{tikzpicture}
+\caption{فلوچارت روش نیوتن-رافسون. مسیر اصلی از بالا به پایین است.
+حلقه‌ی تکرار از پایین به گره‌ی بررسی مشتق بازمی‌گردد.}
+\label{fig:flowchart}
+\end{figure}

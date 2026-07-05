@@ -1,0 +1,27 @@
+\edef \SavedTocDepth {\the \value {tocdepth}}
+\setcounter {tocdepth}{-10}
+\contentsline {chapter}{فهرست اشکال}{ب}{section*.1}%
+\contentsline {chapter}{فهرست جداول}{ج}{section*.2}%
+\tocheading 
+\setcounter {tocdepth}{\SavedTocDepth }
+\contentsline {chapter}{\numberline {1}مقدمه}{1}{chapter.1}%
+\contentsline {section}{\numberline {1-1}تاریخچه}{2}{section.1.1}%
+\contentsline {section}{\numberline {1-2}بیان مسئله}{2}{section.1.2}%
+\contentsline {section}{\numberline {1-3}نقشه‌ی گزارش}{3}{section.1.3}%
+\contentsline {chapter}{\numberline {2}روش نیوتن-رافسون}{4}{chapter.2}%
+\contentsline {section}{\numberline {2-1}مبانی ریاضی}{5}{section.2.1}%
+\contentsline {section}{\numberline {2-2}الگوریتم}{6}{section.2.2}%
+\contentsline {subsection}{\numberline {2-2-1}شبه‌کد روش}{6}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2-2-2}شرط همگرایی}{7}{subsection.2.2.2}%
+\contentsline {section}{\numberline {2-3}پیاده‌سازی عددی}{7}{section.2.3}%
+\contentsline {subsection}{\numberline {2-3-1}مثال: محاسبه‌ی $\sqrt {2}$}{7}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2-3-2}تفسیر هندسی}{8}{subsection.2.3.2}%
+\contentsline {section}{\numberline {2-4}فلوچارت الگوریتم}{9}{section.2.4}%
+\contentsline {chapter}{\numberline {3}تحلیل همگرایی و نتیجه‌گیری}{11}{chapter.3}%
+\contentsline {section}{\numberline {3-1}تحلیل همگرایی}{12}{section.3.1}%
+\contentsline {section}{\numberline {3-2}مزایا و محدودیت‌ها}{13}{section.3.2}%
+\contentsline {subsection}{\numberline {3-2-1}مزایا}{13}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3-2-2}محدودیت‌ها}{13}{subsection.3.2.2}%
+\contentsline {section}{\numberline {3-3}نتیجه‌گیری}{14}{section.3.3}%
+\contentsline {chapter}{منابع و مراجع}{15}{appendix*.7}%
+\contentsfinish 
